@@ -7,7 +7,7 @@ Tema oscuro **Nieve Nocturna** para VS Code, con nieve animada que se acumula so
 1. En VS Code abre **Extensiones**, pulsa los tres puntos `...` y elige **Instalar desde VSIX…**. Selecciona `nieve-nocturna-0.2.9.vsix` (está en la carpeta `dist`).
 2. Elige el tema: `Ctrl+K Ctrl+T` (Mac: `Cmd+K Cmd+T`) y selecciona **Nieve Nocturna**.
 3. Abre la paleta de comandos (`Ctrl+Shift+P` / `Cmd+Shift+P`) y ejecuta **Nieve Nocturna: Activar nieve**.
-4. Pulsa **Recargar ventana** cuando te lo pida.
+4. Cuando salga "Nieve instalada", cierra VS Code por completo (**File → Exit**) y vuelve a abrirlo. Si solo pulsas **Recargar ventana**, puede aparecer el aviso de "instalación corrupta".
 
 La nieve es una capa que deja pasar todos los clics. Seguirás editando con normalidad.
 
@@ -54,5 +54,5 @@ La nieve tiene profundidad: copos pequeños y lejanos, copos medianos y copos gr
 ## Notas
 
 - Sigue nevando aunque estés en otra ventana. Se detiene sola cuando VS Code está minimizado o tapado por completo, y se desactiva si el sistema pide movimiento reducido.
-- Cuando VS Code se actualiza, la extensión repone la nieve y avisa para recargar.
+- Cuando VS Code se actualiza, la extensión repone la nieve y te avisa. Cierra VS Code por completo y vuelve a abrirlo para verla.
 - Esta extensión modifica un archivo interno de VS Code, algo que el editor no soporta oficialmente. Puede aparecer el aviso de "instalación corrupta"; es solo estético. **Restaurar VS Code** lo deja todo como estaba.
