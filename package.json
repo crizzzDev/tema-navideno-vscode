@@ -1,0 +1,110 @@
+{
+  "name": "nieve-nocturna",
+  "displayName": "Nieve Nocturna",
+  "description": "Tema oscuro con nieve animada con profundidad, muñecos de nieve, un pino navideño y luces navideñas que se columpian.",
+  "version": "0.2.9",
+  "publisher": "tercer-canal",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "nieve",
+    "navidad",
+    "snow",
+    "theme",
+    "christmas"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Nieve Nocturna",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nieve-nocturna-color-theme.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nieveNocturna.activar",
+        "title": "Nieve Nocturna: Activar nieve"
+      },
+      {
+        "command": "nieveNocturna.desactivar",
+        "title": "Nieve Nocturna: Desactivar nieve"
+      },
+      {
+        "command": "nieveNocturna.sacudir",
+        "title": "Nieve Nocturna: Sacudir nieve"
+      },
+      {
+        "command": "nieveNocturna.ayuda",
+        "title": "Nieve Nocturna: Cómo jugar con la nieve"
+      },
+      {
+        "command": "nieveNocturna.restaurar",
+        "title": "Nieve Nocturna: Restaurar VS Code (quitar la nieve)"
+      }
+    ],
+    "configuration": {
+      "title": "Nieve Nocturna",
+      "properties": {
+        "nieveNocturna.cantidad": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 400,
+          "description": "Densidad de la nieve. 100 es la densidad de la preview; se ajusta solo al tamaño de la ventana."
+        },
+        "nieveNocturna.viento": {
+          "type": "number",
+          "default": 2,
+          "minimum": -10,
+          "maximum": 10,
+          "description": "Viento lateral. Negativo empuja a la izquierda y positivo a la derecha."
+        },
+        "nieveNocturna.acumular": {
+          "type": "boolean",
+          "default": true,
+          "description": "Acumular una capa fina de nieve sobre la barra de estado."
+        },
+        "nieveNocturna.munecos": {
+          "type": "boolean",
+          "default": true,
+          "description": "Permitir jugar con la nieve manteniendo Alt (Option en Mac): bolas, muñecos y el pino navideño."
+        },
+        "nieveNocturna.luces": {
+          "type": "string",
+          "default": "siempre",
+          "enum": [
+            "siempre",
+            "diciembre",
+            "apagadas"
+          ],
+          "enumDescriptions": [
+            "Las luces siempre encendidas",
+            "Solo durante diciembre",
+            "Sin luces"
+          ],
+          "description": "Luces navideñas en la esquina superior derecha."
+        },
+        "nieveNocturna.lanzarBolas": {
+          "type": "boolean",
+          "default": true,
+          "description": "Con Alt (Option en Mac), un clic fuera de la franja de nieve lanza una bolita. El clic también llega al editor, así que Alt+clic para varios cursores sigue funcionando; apágalo si te estorba."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "empaquetar": "python3 tools/pack.py",
+    "preview": "python3 tools/build_preview.py",
+    "probar": "node tools/smoke-test.js"
+  }
+}
